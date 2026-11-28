@@ -1,0 +1,761 @@
+@charset "UTF-8";
+
+/* ========================================
+   BASE
+======================================== */
+:root {
+  --font-ja: "Noto Sans JP", sans-serif;
+  --font-en: "Oswald", sans-serif;
+  --color-main: #AD181F;
+  --color-white: #ffffff;
+  --color-text: #231815;
+}
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+body {
+  min-width: 32rem;
+  color: var(--color-text);
+  background: var(--color-main);
+  font-family: var(--font-ja);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+main {
+  width: calc(100% - 18%);
+  max-width: 1600px;
+  margin-inline: auto;
+  background: var(--color-white);
+}
+.pc-only {
+  display: block;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+.header {
+  position: fixed;
+  z-index: 100;
+  width: 100%;
+  margin-inline: auto;
+  color: var(--color-text);
+  background: var(--color-white);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 13.4rem;
+  padding: 0 9%;
+}
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.header__logo img {
+  width: 7.6rem;
+  height: auto;
+}
+.header__company {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.header__nav {
+  margin-left: auto;
+}
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.2vw, 42px);
+}
+.header__nav-list a {
+  position: relative;
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.header__nav-list a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-main);
+  transition: width .3s ease;
+}
+.header__nav-list a:hover::after {
+  width: 100%;
+}
+.header__contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 170px;
+  height: 46px;
+  margin-left: 3vw;
+  color: var(--color-white);
+  background: var(--color-main);
+  font-size: 1.4rem;
+  font-weight: 500;
+  transition: opacity .3s;
+}
+.header__contact:hover {
+  opacity: .8;
+}
+.header__contact-arrow {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.header__menu {
+  display: none;
+}
+
+/* ========================================
+   FIRST VIEW
+======================================== */
+.fv {
+  position: relative;
+  top: 13.4rem;
+  width: 100%;
+  height: calc(100vh - 13.4rem);
+  height: calc(100svh - 13.4rem);
+  min-height: 600px;
+  color: var(--color-main);
+  background: var(--color-white);
+  overflow: hidden;
+}
+.fv__movie {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.fv__video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: translate(-50%, -50%);
+}
+.fv__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255,255,255,.03);
+  pointer-events: none;
+}
+.fv__color-cover {
+  display: none;
+}
+.fv__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+.fv__en {
+  position: absolute;
+  top: 13%;
+  left: 8%;
+  font-family: var(--font-en);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: .15em;
+}
+.fv__en::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1.4rem);
+  left: 0;
+  width: 40rem;
+  height: 1px;
+  background: var(--color-text);
+}
+.fv__en span {
+  display: block;
+}
+.fv__title {
+  position: absolute;
+  top: 44%;
+  left: 52%;
+  z-index: 2;
+  width: max-content;
+  margin: 0;
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: .05em;
+  transform-origin: center center;
+  text-align: center;
+  will-change: transform;
+  text-shadow: 0 0 35px var(--color-white);
+}
+.fv__title-line {
+  display: block;
+}
+.fv__scroll {
+  position: absolute;
+  right: 14.375%;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fv__scroll-text {
+  font-family: var(--font-en);
+  font-size: .9rem;
+  letter-spacing: .18em;
+  writing-mode: vertical-rl;
+}
+.fv__scroll-line {
+  display: block;
+  width: 1px;
+  height: 55px;
+  background: var(--color-main);
+}
+
+/* ========================================
+   PHILOSOPHY
+======================================== */
+.philosophy {
+  position: relative;
+  width: 100%;
+  min-height: 720px;
+  height: 100%;
+  color: var(--color-main);
+  overflow: hidden;
+}
+.philosophy__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-white);
+}
+.philosophy__background::after {
+  content: none;
+}
+.philosophy__background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.philosophy__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 88rem;
+  padding: 14.8rem 0 40rem 6.4rem;
+}
+.philosophy__contents {
+  width: 42%;
+  max-width: 560px;
+}
+.philosophy__en {
+  margin-bottom: 3.2rem;
+  font-family: var(--font-en);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .2em;
+}
+.philosophy__title {
+  margin-bottom: 2.4rem;
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+.philosophy__title span {
+  display: block;
+}
+.philosophy__text {
+  color: var(--color-text);
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: .05em;
+}
+.philosophy__text p + p {
+  margin-top: 1em;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+@media (min-width: 768px) and (max-width: 1100px) {
+  main {
+    width: calc(100% - 12%);
+  }
+
+  /* HEADER */
+  .header__inner {
+    height: 10rem;
+    padding: 0 6%;
+  }
+  .header__logo {
+    gap: 1rem;
+  }
+  .header__logo img {
+    width: 6rem;
+  }
+  .header__company {
+    font-size: 1.8rem;
+  }
+  .header__contact {
+    display: none;
+  }
+
+  /* HAMBURGER */
+  .header__menu {
+    position: relative;
+    z-index: 103;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .8rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .header__menu span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background: var(--color-text);
+    transform-origin: center;
+    transition: transform .3s ease;
+  }
+  .header.is-menu-open .header__menu {
+    gap: 0;
+  }
+  .header.is-menu-open .header__menu span:nth-child(1) {
+    transform: translateY(.5px) rotate(45deg);
+  }
+  .header.is-menu-open .header__menu span:nth-child(2) {
+    transform: translateY(-.5px) rotate(-45deg);
+  }
+
+  /* MENU */
+  .header__nav {
+    position: fixed;
+    top: 10rem;
+    left: 0;
+    z-index: 101;
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 10rem);
+    height: calc(100svh - 10rem);
+    margin: 0;
+    padding: 5rem 6%;
+    color: var(--color-white);
+    background: var(--color-main);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100%);
+    transition: transform .3s ease, opacity .25s ease, visibility .3s;
+  }
+  .header.is-menu-open .header__nav {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .header__nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+  }
+  .header__nav-list li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,.4);
+  }
+  .header__nav-list a {
+    display: block;
+    width: 100%;
+    padding: 2rem 0;
+    color: var(--color-white);
+    font-size: 1.8rem;
+    font-weight: 500;
+  }
+  .header__nav-list a::after {
+    display: none;
+  }
+
+  /* FIRST VIEW */
+  .fv {
+    top: 10rem;
+    height: calc(100svh - 10rem);
+    min-height: 60rem;
+  }
+  .fv__en {
+    top: 14%;
+    left: 7%;
+    font-size: 2rem;
+  }
+  .fv__en::after {
+    top: calc(100% + 1.2rem);
+    width: 30rem;
+  }
+  .fv__title {
+    top: 45%;
+    left: 52%;
+    font-size: clamp(5rem, 6.5vw, 7rem);
+    line-height: 1.3;
+  }
+  .fv__scroll {
+    right: 7%;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    min-height: 70rem;
+  }
+  .philosophy__background img {
+    object-position: 55% center;
+  }
+  .philosophy__inner {
+    min-height: 78rem;
+    padding: 12rem 0 25rem 5rem;
+  }
+  .philosophy__contents {
+    width: 50%;
+    max-width: 48rem;
+  }
+  .philosophy__en {
+    margin-bottom: 2.8rem;
+    font-size: 2.2rem;
+  }
+  .philosophy__title {
+    margin-bottom: 2.2rem;
+    font-size: 4rem;
+  }
+  .philosophy__text {
+    font-size: 1.4rem;
+    line-height: 2;
+  }
+}
+
+/* ========================================
+   SMARTPHONE
+======================================== */
+@media (max-width: 767px) {
+  html {
+    font-size: 62.5%;
+  }
+  body {
+    background: var(--color-white);
+    font-size: 1.4rem;
+  }
+  main {
+    width: 100%;
+    max-width: none;
+  }
+  .pc-only {
+    display: none;
+  }
+
+  /* HEADER */
+  .header {
+    width: 100%;
+  }
+  .header__inner {
+    height: 7rem;
+    padding: 0 2rem;
+  }
+  .header__logo {
+    gap: .8rem;
+  }
+  .header__logo img {
+    width: 4.4rem;
+  }
+  .header__company {
+    font-size: 1.3rem;
+    letter-spacing: .03em;
+  }
+  .header__contact {
+    display: none;
+  }
+
+  /* HAMBURGER */
+  .header__menu {
+    position: relative;
+    z-index: 103;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .7rem;
+    width: 4rem;
+    height: 4rem;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .header__menu span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background: var(--color-text);
+    transform-origin: center;
+    transition: transform .3s ease;
+  }
+  .header.is-menu-open .header__menu {
+    gap: 0;
+  }
+  .header.is-menu-open .header__menu span:nth-child(1) {
+    transform: translateY(.5px) rotate(45deg);
+  }
+  .header.is-menu-open .header__menu span:nth-child(2) {
+    transform: translateY(-.5px) rotate(-45deg);
+  }
+
+  /* MENU */
+  .header__nav {
+    position: fixed;
+    top: 7rem;
+    left: 0;
+    z-index: 101;
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 7rem);
+    height: calc(100svh - 7rem);
+    margin: 0;
+    padding: 4rem 2rem;
+    color: var(--color-white);
+    background: var(--color-main);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100%);
+    transition: transform .3s ease, opacity .25s ease, visibility .3s;
+  }
+  .header.is-menu-open .header__nav {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .header__nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+  }
+  .header__nav-list li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,.4);
+  }
+  .header__nav-list a {
+    display: block;
+    width: 100%;
+    padding: 1.8rem 0;
+    color: var(--color-white);
+    font-size: 1.5rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .header__nav-list a::after {
+    display: none;
+  }
+
+  /* FIRST VIEW */
+  .fv {
+    top: 7rem;
+    width: 100%;
+    height: calc(100svh - 7rem);
+    min-height: 55rem;
+  }
+  .fv__video {
+    object-position: center center;
+  }
+  .fv__en {
+    top: 10%;
+    left: 2rem;
+    font-size: 1.4rem;
+    line-height: 1.1;
+    letter-spacing: .14em;
+  }
+  .fv__en::after {
+    top: calc(100% + .9rem);
+    width: 16rem;
+  }
+  .fv__title {
+    top: 45%;
+    left: 50%;
+    font-size: clamp(3.5rem, 10vw, 5rem);
+    line-height: 1.35;
+    letter-spacing: .03em;
+    text-shadow: 2px 2px 0 var(--color-white);
+  }
+  .fv__title-line {
+    display: block;
+  }
+  .fv__scroll {
+    right: 1.5rem;
+    bottom: 0;
+    gap: .8rem;
+  }
+  .fv__scroll-text {
+    font-size: .8rem;
+    letter-spacing: .15em;
+  }
+  .fv__scroll-line {
+    height: 4rem;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    width: 100%;
+    min-height: 72rem;
+  }
+  .philosophy__background img {
+    object-position: 60% center;
+  }
+  .philosophy__inner {
+    min-height: 72rem;
+    padding: 8rem 2rem 16rem;
+  }
+  .philosophy__contents {
+    width: 100%;
+    max-width: none;
+  }
+  .philosophy__en {
+    margin-bottom: 3rem;
+    font-size: 1.8rem;
+    letter-spacing: .18em;
+  }
+  .philosophy__title {
+    margin-bottom: 2.4rem;
+    font-size: clamp(3rem, 8.5vw, 4rem);
+    line-height: 1.5;
+    letter-spacing: .04em;
+  }
+  .philosophy__text {
+    width: 80%;
+    font-size: 1.3rem;
+    line-height: 2;
+    letter-spacing: .03em;
+  }
+  .philosophy__text p + p {
+    margin-top: 1em;
+  }
+}
+
+/* ========================================
+   SMALL SMARTPHONE
+======================================== */
+@media (max-width: 374px) {
+  .header__inner {
+    padding: 0 1.6rem;
+  }
+  .header__logo img {
+    width: 4rem;
+  }
+  .header__company {
+    font-size: 1.2rem;
+  }
+  .header__menu {
+    width: 3.6rem;
+  }
+  .fv__en {
+    left: 1.6rem;
+    font-size: 1.25rem;
+  }
+  .fv__en::after {
+    width: 14rem;
+  }
+  .fv__title {
+    font-size: 3.3rem;
+  }
+  .fv__scroll {
+    right: 1rem;
+  }
+  .philosophy__inner {
+    padding-right: 1.8rem;
+    padding-left: 1.8rem;
+  }
+  .philosophy__en {
+    font-size: 1.6rem;
+  }
+  .philosophy__title {
+    font-size: 2.8rem;
+  }
+  .philosophy__text {
+    width: 90%;
+    font-size: 1.2rem;
+  }
+}
+
+/* ========================================
+   MENU OPEN
+======================================== */
+body.is-menu-open {
+  overflow: hidden;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

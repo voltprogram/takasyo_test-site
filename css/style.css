@@ -10,10 +10,12 @@
   --color-white: #ffffff;
   --color-text: #231815;
 }
+
 html {
   font-size: 62.5%;
   scroll-behavior: smooth;
 }
+
 body {
   min-width: 32rem;
   color: var(--color-text);
@@ -24,26 +26,32 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
 }
+
 img {
   display: block;
   max-width: 100%;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul {
   list-style: none;
 }
+
 main {
   width: calc(100% - 18%);
   max-width: 1600px;
   margin-inline: auto;
   background: var(--color-white);
 }
+
 .pc-only {
   display: block;
 }
+
 
 /* ========================================
    HEADER
@@ -56,6 +64,7 @@ main {
   color: var(--color-text);
   background: var(--color-white);
 }
+
 .header__inner {
   display: flex;
   align-items: center;
@@ -63,30 +72,36 @@ main {
   height: 13.4rem;
   padding: 0 9%;
 }
+
 .header__logo {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
 }
+
 .header__logo img {
   width: 7.6rem;
   height: auto;
 }
+
 .header__company {
   font-size: 2.4rem;
   font-weight: 700;
   letter-spacing: .05em;
   white-space: nowrap;
 }
+
 .header__nav {
   margin-left: auto;
 }
+
 .header__nav-list {
   display: flex;
   align-items: center;
   gap: clamp(22px, 2.2vw, 42px);
 }
+
 .header__nav-list a {
   position: relative;
   display: block;
@@ -95,6 +110,7 @@ main {
   letter-spacing: .05em;
   white-space: nowrap;
 }
+
 .header__nav-list a::after {
   content: "";
   position: absolute;
@@ -105,9 +121,11 @@ main {
   background: var(--color-main);
   transition: width .3s ease;
 }
+
 .header__nav-list a:hover::after {
   width: 100%;
 }
+
 .header__contact {
   display: flex;
   align-items: center;
@@ -122,16 +140,20 @@ main {
   font-weight: 500;
   transition: opacity .3s;
 }
+
 .header__contact:hover {
   opacity: .8;
 }
+
 .header__contact-arrow {
   font-size: 1.6rem;
   line-height: 1;
 }
+
 .header__menu {
   display: none;
 }
+
 
 /* ========================================
    FIRST VIEW
@@ -147,6 +169,7 @@ main {
   background: var(--color-white);
   overflow: hidden;
 }
+
 .fv__movie {
   position: absolute;
   inset: 0;
@@ -155,6 +178,7 @@ main {
   height: 100%;
   overflow: hidden;
 }
+
 .fv__video {
   position: absolute;
   top: 50%;
@@ -168,6 +192,7 @@ main {
   object-position: center;
   transform: translate(-50%, -50%);
 }
+
 .fv__overlay {
   position: absolute;
   inset: 0;
@@ -175,15 +200,18 @@ main {
   background: rgba(255,255,255,.03);
   pointer-events: none;
 }
+
 .fv__color-cover {
   display: none;
 }
+
 .fv__inner {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
 }
+
 .fv__en {
   position: absolute;
   top: 13%;
@@ -194,6 +222,7 @@ main {
   line-height: 1.25;
   letter-spacing: .15em;
 }
+
 .fv__en::after {
   content: "";
   position: absolute;
@@ -203,9 +232,20 @@ main {
   height: 1px;
   background: var(--color-text);
 }
+
 .fv__en span {
   display: block;
 }
+
+/*
+ * 高解像度ズーム用
+ *
+ * 以前：
+ * font-size: 8rem → scale(13)
+ *
+ * 今回：
+ * font-size: 104rem → scale(約0.077) → scale(1)
+ */
 .fv__title {
   position: absolute;
   top: 44%;
@@ -213,18 +253,20 @@ main {
   z-index: 2;
   width: max-content;
   margin: 0;
-  font-size: 8rem;
+  font-size: 104rem;
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: .05em;
   transform-origin: center center;
   text-align: center;
-  will-change: transform;
-  text-shadow: 0 0 35px var(--color-white);
+  will-change: transform, opacity;
+  text-shadow: 0 0 180px var(--color-white);
 }
+
 .fv__title-line {
   display: block;
 }
+
 .fv__scroll {
   position: absolute;
   right: 14.375%;
@@ -234,18 +276,21 @@ main {
   align-items: center;
   gap: 10px;
 }
+
 .fv__scroll-text {
   font-family: var(--font-en);
   font-size: .9rem;
   letter-spacing: .18em;
   writing-mode: vertical-rl;
 }
+
 .fv__scroll-line {
   display: block;
   width: 1px;
   height: 55px;
   background: var(--color-main);
 }
+
 
 /* ========================================
    PHILOSOPHY
@@ -258,21 +303,25 @@ main {
   color: var(--color-main);
   overflow: hidden;
 }
+
 .philosophy__background {
   position: absolute;
   inset: 0;
   z-index: 0;
   background: var(--color-white);
 }
+
 .philosophy__background::after {
   content: none;
 }
+
 .philosophy__background img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
 }
+
 .philosophy__inner {
   position: relative;
   z-index: 1;
@@ -282,10 +331,12 @@ main {
   min-height: 88rem;
   padding: 14.8rem 0 40rem 6.4rem;
 }
+
 .philosophy__contents {
   width: 42%;
   max-width: 560px;
 }
+
 .philosophy__en {
   margin-bottom: 3.2rem;
   font-family: var(--font-en);
@@ -294,6 +345,7 @@ main {
   line-height: 1;
   letter-spacing: .2em;
 }
+
 .philosophy__title {
   margin-bottom: 2.4rem;
   font-size: 4.8rem;
@@ -301,18 +353,22 @@ main {
   line-height: 1.5;
   letter-spacing: .05em;
 }
+
 .philosophy__title span {
   display: block;
 }
+
 .philosophy__text {
   color: var(--color-text);
   font-weight: 400;
   line-height: 2;
   letter-spacing: .05em;
 }
+
 .philosophy__text p + p {
   margin-top: 1em;
 }
+
 
 /* ========================================
    TABLET
@@ -327,15 +383,19 @@ main {
     height: 10rem;
     padding: 0 6%;
   }
+
   .header__logo {
     gap: 1rem;
   }
+
   .header__logo img {
     width: 6rem;
   }
+
   .header__company {
     font-size: 1.8rem;
   }
+
   .header__contact {
     display: none;
   }
@@ -357,6 +417,7 @@ main {
     background: transparent;
     cursor: pointer;
   }
+
   .header__menu span {
     display: block;
     width: 100%;
@@ -366,12 +427,15 @@ main {
     transform-origin: center;
     transition: transform .3s ease;
   }
+
   .header.is-menu-open .header__menu {
     gap: 0;
   }
+
   .header.is-menu-open .header__menu span:nth-child(1) {
     transform: translateY(.5px) rotate(45deg);
   }
+
   .header.is-menu-open .header__menu span:nth-child(2) {
     transform: translateY(-.5px) rotate(-45deg);
   }
@@ -396,12 +460,14 @@ main {
     transform: translateX(100%);
     transition: transform .3s ease, opacity .25s ease, visibility .3s;
   }
+
   .header.is-menu-open .header__nav {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateX(0);
   }
+
   .header__nav-list {
     display: flex;
     flex-direction: column;
@@ -409,10 +475,12 @@ main {
     gap: 0;
     width: 100%;
   }
+
   .header__nav-list li {
     width: 100%;
     border-bottom: 1px solid rgba(255,255,255,.4);
   }
+
   .header__nav-list a {
     display: block;
     width: 100%;
@@ -421,6 +489,7 @@ main {
     font-size: 1.8rem;
     font-weight: 500;
   }
+
   .header__nav-list a::after {
     display: none;
   }
@@ -431,21 +500,31 @@ main {
     height: calc(100svh - 10rem);
     min-height: 60rem;
   }
+
   .fv__en {
     top: 14%;
     left: 7%;
     font-size: 2rem;
   }
+
   .fv__en::after {
     top: calc(100% + 1.2rem);
     width: 30rem;
   }
+
+  /*
+   * 以前の見た目：
+   * clamp(5rem, 6.5vw, 7rem) × scale(12)
+   *
+   * 大きな文字を縮小表示する方式へ変更
+   */
   .fv__title {
     top: 45%;
     left: 52%;
-    font-size: clamp(5rem, 6.5vw, 7rem);
+    font-size: clamp(60rem, 78vw, 84rem);
     line-height: 1.3;
   }
+
   .fv__scroll {
     right: 7%;
   }
@@ -454,30 +533,37 @@ main {
   .philosophy {
     min-height: 70rem;
   }
+
   .philosophy__background img {
     object-position: 55% center;
   }
+
   .philosophy__inner {
     min-height: 78rem;
     padding: 12rem 0 25rem 5rem;
   }
+
   .philosophy__contents {
     width: 50%;
     max-width: 48rem;
   }
+
   .philosophy__en {
     margin-bottom: 2.8rem;
     font-size: 2.2rem;
   }
+
   .philosophy__title {
     margin-bottom: 2.2rem;
     font-size: 4rem;
   }
+
   .philosophy__text {
     font-size: 1.4rem;
     line-height: 2;
   }
 }
+
 
 /* ========================================
    SMARTPHONE
@@ -486,14 +572,17 @@ main {
   html {
     font-size: 62.5%;
   }
+
   body {
     background: var(--color-white);
     font-size: 1.4rem;
   }
+
   main {
     width: 100%;
     max-width: none;
   }
+
   .pc-only {
     display: none;
   }
@@ -502,20 +591,25 @@ main {
   .header {
     width: 100%;
   }
+
   .header__inner {
     height: 7rem;
     padding: 0 2rem;
   }
+
   .header__logo {
     gap: .8rem;
   }
+
   .header__logo img {
     width: 4.4rem;
   }
+
   .header__company {
     font-size: 1.3rem;
     letter-spacing: .03em;
   }
+
   .header__contact {
     display: none;
   }
@@ -539,6 +633,7 @@ main {
     -webkit-appearance: none;
     appearance: none;
   }
+
   .header__menu span {
     display: block;
     width: 100%;
@@ -548,12 +643,15 @@ main {
     transform-origin: center;
     transition: transform .3s ease;
   }
+
   .header.is-menu-open .header__menu {
     gap: 0;
   }
+
   .header.is-menu-open .header__menu span:nth-child(1) {
     transform: translateY(.5px) rotate(45deg);
   }
+
   .header.is-menu-open .header__menu span:nth-child(2) {
     transform: translateY(-.5px) rotate(-45deg);
   }
@@ -578,12 +676,14 @@ main {
     transform: translateX(100%);
     transition: transform .3s ease, opacity .25s ease, visibility .3s;
   }
+
   .header.is-menu-open .header__nav {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateX(0);
   }
+
   .header__nav-list {
     display: flex;
     flex-direction: column;
@@ -591,10 +691,12 @@ main {
     gap: 0;
     width: 100%;
   }
+
   .header__nav-list li {
     width: 100%;
     border-bottom: 1px solid rgba(255,255,255,.4);
   }
+
   .header__nav-list a {
     display: block;
     width: 100%;
@@ -604,6 +706,7 @@ main {
     font-weight: 500;
     white-space: nowrap;
   }
+
   .header__nav-list a::after {
     display: none;
   }
@@ -615,9 +718,11 @@ main {
     height: calc(100svh - 7rem);
     min-height: 55rem;
   }
+
   .fv__video {
     object-position: center center;
   }
+
   .fv__en {
     top: 10%;
     left: 2rem;
@@ -625,30 +730,40 @@ main {
     line-height: 1.1;
     letter-spacing: .14em;
   }
+
   .fv__en::after {
     top: calc(100% + .9rem);
     width: 16rem;
   }
+
+  /*
+   * 以前：
+   * clamp(3.5rem, 10vw, 5rem) × scale(14)
+   */
   .fv__title {
     top: 45%;
     left: 50%;
-    font-size: clamp(3.5rem, 10vw, 5rem);
+    font-size: clamp(49rem, 140vw, 70rem);
     line-height: 1.35;
     letter-spacing: .03em;
-    text-shadow: 2px 2px 0 var(--color-white);
+    text-shadow: 0 0 28px var(--color-white);
   }
+
   .fv__title-line {
     display: block;
   }
+
   .fv__scroll {
     right: 1.5rem;
     bottom: 0;
     gap: .8rem;
   }
+
   .fv__scroll-text {
     font-size: .8rem;
     letter-spacing: .15em;
   }
+
   .fv__scroll-line {
     height: 4rem;
   }
@@ -658,38 +773,46 @@ main {
     width: 100%;
     min-height: 72rem;
   }
+
   .philosophy__background img {
     object-position: 60% center;
   }
+
   .philosophy__inner {
     min-height: 72rem;
     padding: 8rem 2rem 16rem;
   }
+
   .philosophy__contents {
     width: 100%;
     max-width: none;
   }
+
   .philosophy__en {
     margin-bottom: 3rem;
     font-size: 1.8rem;
     letter-spacing: .18em;
   }
+
   .philosophy__title {
     margin-bottom: 2.4rem;
     font-size: clamp(3rem, 8.5vw, 4rem);
     line-height: 1.5;
     letter-spacing: .04em;
   }
+
   .philosophy__text {
     width: 80%;
     font-size: 1.3rem;
     line-height: 2;
     letter-spacing: .03em;
   }
+
   .philosophy__text p + p {
     margin-top: 1em;
   }
 }
+
 
 /* ========================================
    SMALL SMARTPHONE
@@ -698,43 +821,58 @@ main {
   .header__inner {
     padding: 0 1.6rem;
   }
+
   .header__logo img {
     width: 4rem;
   }
+
   .header__company {
     font-size: 1.2rem;
   }
+
   .header__menu {
     width: 3.6rem;
   }
+
   .fv__en {
     left: 1.6rem;
     font-size: 1.25rem;
   }
+
   .fv__en::after {
     width: 14rem;
   }
+
+  /*
+   * 元の3.3rem × scale(14) = 46.2rem相当
+   */
   .fv__title {
-    font-size: 3.3rem;
+    font-size: 46.2rem;
   }
+
   .fv__scroll {
     right: 1rem;
   }
+
   .philosophy__inner {
     padding-right: 1.8rem;
     padding-left: 1.8rem;
   }
+
   .philosophy__en {
     font-size: 1.6rem;
   }
+
   .philosophy__title {
     font-size: 2.8rem;
   }
+
   .philosophy__text {
     width: 90%;
     font-size: 1.2rem;
   }
 }
+
 
 /* ========================================
    MENU OPEN
@@ -743,6 +881,7 @@ body.is-menu-open {
   overflow: hidden;
 }
 
+
 /* ========================================
    REDUCED MOTION
 ======================================== */
@@ -750,6 +889,7 @@ body.is-menu-open {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

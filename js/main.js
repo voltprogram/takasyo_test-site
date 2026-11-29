@@ -13,15 +13,27 @@ window.addEventListener("load", () => {
 
     menuButton.addEventListener("click", () => {
       const isOpen = header.classList.toggle("is-menu-open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      document.body.classList.toggle("is-menu-open", isOpen);
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      document.body.classList.toggle(
+        "is-menu-open",
+        isOpen
+      );
     });
 
     navLinks.forEach(link => {
       link.addEventListener("click", () => {
         header.classList.remove("is-menu-open");
         document.body.classList.remove("is-menu-open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
       });
     });
 
@@ -29,10 +41,15 @@ window.addEventListener("load", () => {
       if (window.innerWidth > 1100) {
         header.classList.remove("is-menu-open");
         document.body.classList.remove("is-menu-open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
       }
     });
   }
+
 
   /* ========================================
      FIRST VIEW
@@ -49,6 +66,7 @@ window.addEventListener("load", () => {
 
   if (!fv || !title || !philosophy) return;
 
+
   /* ========================================
      BACKGROUND MOVIE
   ======================================== */
@@ -59,6 +77,7 @@ window.addEventListener("load", () => {
     video.play().catch(() => {});
   }
 
+
   /* エンジ色カバーは使用しない */
   if (cover) {
     gsap.set(cover, {
@@ -66,18 +85,29 @@ window.addEventListener("load", () => {
     });
   }
 
+
   const mm = gsap.matchMedia();
+
 
   /* ========================================
      PC 1101px～
   ======================================== */
   mm.add("(min-width: 1101px)", () => {
+    /*
+     * CSS：104rem
+     * 元サイズ：8rem
+     *
+     * 8 ÷ 104 = 0.076923...
+     *
+     * scale 0.076923 → 1
+     */
+    const startScale = 1 / 13;
+
     gsap.set(title, {
       xPercent: -50,
       yPercent: -50,
-      scale: 1,
-      opacity: 1,
-      force3D: true
+      scale: startScale,
+      opacity: 1
     });
 
     gsap.set(philosophy, {
@@ -122,10 +152,12 @@ window.addEventListener("load", () => {
       }
     });
 
+
     /* FVをほんの少し見せる */
     tl.to({}, {
       duration: .03
     });
+
 
     /* サブタイトルをフェードアウト */
     if (en) {
@@ -136,6 +168,7 @@ window.addEventListener("load", () => {
       }, .03);
     }
 
+
     /* SCROLLをフェードアウト */
     if (scroll) {
       tl.to(scroll, {
@@ -145,13 +178,22 @@ window.addEventListener("load", () => {
       }, .03);
     }
 
-    /* メインタイトルを拡大 */
+
+    /*
+     * メインタイトルを拡大
+     *
+     * 旧：
+     * scale 1 → 13
+     *
+     * 新：
+     * scale 1/13 → 1
+     */
     tl.to(title, {
-      scale: 13,
+      scale: 1,
       duration: .62,
-      ease: "power2.in",
-      force3D: true
+      ease: "power2.in"
     }, .03);
+
 
     /* 巨大化したタイトルを消す */
     tl.to(title, {
@@ -159,6 +201,7 @@ window.addEventListener("load", () => {
       duration: .1,
       ease: "none"
     }, "-=.06");
+
 
     /* 動画を少し薄くする */
     if (movie) {
@@ -169,6 +212,7 @@ window.addEventListener("load", () => {
       }, "-=.1");
     }
 
+
     /* FV内の要素も薄くする */
     if (inner) {
       tl.to(inner, {
@@ -178,13 +222,15 @@ window.addEventListener("load", () => {
       }, "<");
     }
 
-    /* PHILOSOPHYを下から浮かび上がらせる */
+
+    /* PHILOSOPHY */
     tl.to(philosophy, {
       opacity: 1,
       y: 0,
       duration: .22,
       ease: "power2.out"
     }, "-=.1");
+
 
     /* 切り替わった状態を少し維持 */
     tl.to({}, {
@@ -192,131 +238,154 @@ window.addEventListener("load", () => {
     });
   });
 
+
   /* ========================================
      TABLET 768px～1100px
   ======================================== */
-  mm.add("(min-width: 768px) and (max-width: 1100px)", () => {
-    gsap.set(title, {
-      xPercent: -50,
-      yPercent: -50,
-      scale: 1,
-      opacity: 1,
-      force3D: true
-    });
+  mm.add(
+    "(min-width: 768px) and (max-width: 1100px)",
+    () => {
+      /*
+       * CSS側を元サイズ×12にしているため
+       * 初期scaleは1/12
+       */
+      const startScale = 1 / 12;
 
-    gsap.set(philosophy, {
-      opacity: 0,
-      y: 55
-    });
-
-    if (movie) {
-      gsap.set(movie, {
+      gsap.set(title, {
+        xPercent: -50,
+        yPercent: -50,
+        scale: startScale,
         opacity: 1
       });
-    }
 
-    if (inner) {
-      gsap.set(inner, {
-        opacity: 1
+      gsap.set(philosophy, {
+        opacity: 0,
+        y: 55
       });
-    }
 
-    if (en) {
-      gsap.set(en, {
-        opacity: 1
-      });
-    }
-
-    if (scroll) {
-      gsap.set(scroll, {
-        opacity: 1
-      });
-    }
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: fv,
-        start: "top 100px",
-        end: "+=1000",
-        scrub: .22,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true
+      if (movie) {
+        gsap.set(movie, {
+          opacity: 1
+        });
       }
-    });
 
-    tl.to({}, {
-      duration: .03
-    });
+      if (inner) {
+        gsap.set(inner, {
+          opacity: 1
+        });
+      }
 
-    if (en) {
-      tl.to(en, {
-        opacity: 0,
-        duration: .08,
-        ease: "none"
+      if (en) {
+        gsap.set(en, {
+          opacity: 1
+        });
+      }
+
+      if (scroll) {
+        gsap.set(scroll, {
+          opacity: 1
+        });
+      }
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: fv,
+          start: "top 100px",
+          end: "+=1000",
+          scrub: .22,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+
+
+      tl.to({}, {
+        duration: .03
+      });
+
+
+      if (en) {
+        tl.to(en, {
+          opacity: 0,
+          duration: .08,
+          ease: "none"
+        }, .03);
+      }
+
+
+      if (scroll) {
+        tl.to(scroll, {
+          opacity: 0,
+          duration: .08,
+          ease: "none"
+        }, .03);
+      }
+
+
+      tl.to(title, {
+        scale: 1,
+        duration: .62,
+        ease: "power2.in"
       }, .03);
-    }
 
-    if (scroll) {
-      tl.to(scroll, {
+
+      tl.to(title, {
         opacity: 0,
-        duration: .08,
+        duration: .1,
         ease: "none"
-      }, .03);
-    }
+      }, "-=.06");
 
-    tl.to(title, {
-      scale: 12,
-      duration: .62,
-      ease: "power2.in",
-      force3D: true
-    }, .03);
 
-    tl.to(title, {
-      opacity: 0,
-      duration: .1,
-      ease: "none"
-    }, "-=.06");
+      if (movie) {
+        tl.to(movie, {
+          opacity: .35,
+          duration: .15,
+          ease: "none"
+        }, "-=.1");
+      }
 
-    if (movie) {
-      tl.to(movie, {
-        opacity: .35,
-        duration: .15,
-        ease: "none"
+
+      if (inner) {
+        tl.to(inner, {
+          opacity: .2,
+          duration: .14,
+          ease: "none"
+        }, "<");
+      }
+
+
+      tl.to(philosophy, {
+        opacity: 1,
+        y: 0,
+        duration: .22,
+        ease: "power2.out"
       }, "-=.1");
+
+
+      tl.to({}, {
+        duration: .04
+      });
     }
+  );
 
-    if (inner) {
-      tl.to(inner, {
-        opacity: .2,
-        duration: .14,
-        ease: "none"
-      }, "<");
-    }
-
-    tl.to(philosophy, {
-      opacity: 1,
-      y: 0,
-      duration: .22,
-      ease: "power2.out"
-    }, "-=.1");
-
-    tl.to({}, {
-      duration: .04
-    });
-  });
 
   /* ========================================
      SMARTPHONE ～767px
   ======================================== */
   mm.add("(max-width: 767px)", () => {
+    /*
+     * CSS側を元サイズ×14にしているため
+     * 初期scaleは1/14
+     */
+    const startScale = 1 / 14;
+
     gsap.set(title, {
       xPercent: -50,
       yPercent: -50,
-      scale: 1,
-      opacity: 1,
-      force3D: true
+      scale: startScale,
+      opacity: 1
     });
 
     gsap.set(philosophy, {
@@ -361,9 +430,11 @@ window.addEventListener("load", () => {
       }
     });
 
+
     tl.to({}, {
       duration: .02
     });
+
 
     if (en) {
       tl.to(en, {
@@ -373,6 +444,7 @@ window.addEventListener("load", () => {
       }, .02);
     }
 
+
     if (scroll) {
       tl.to(scroll, {
         opacity: 0,
@@ -381,18 +453,20 @@ window.addEventListener("load", () => {
       }, .02);
     }
 
+
     tl.to(title, {
-      scale: 14,
+      scale: 1,
       duration: .63,
-      ease: "power2.in",
-      force3D: true
+      ease: "power2.in"
     }, .02);
+
 
     tl.to(title, {
       opacity: 0,
       duration: .09,
       ease: "none"
     }, "-=.05");
+
 
     if (movie) {
       tl.to(movie, {
@@ -402,6 +476,7 @@ window.addEventListener("load", () => {
       }, "-=.09");
     }
 
+
     if (inner) {
       tl.to(inner, {
         opacity: .15,
@@ -410,6 +485,7 @@ window.addEventListener("load", () => {
       }, "<");
     }
 
+
     tl.to(philosophy, {
       opacity: 1,
       y: 0,
@@ -417,10 +493,12 @@ window.addEventListener("load", () => {
       ease: "power2.out"
     }, "-=.09");
 
+
     tl.to({}, {
       duration: .03
     });
   });
+
 
   ScrollTrigger.refresh();
 });
